@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRION : Univers Horizon — Stratégie Spatiale Multijoueur (Windows)</title>
+  <meta name="description" content="Téléchargez gratuitement ASTRION : Univers Horizon — jeu PC de stratégie spatiale inspiré d'OGame sur un seul serveur persistant 24h/24. Planètes 3D vivantes, 3 classes, Coop AG/DG, Boss Pirates, combats animés et zéro pay-to-win." />
+  <meta property="og:title" content="ASTRION : Univers Horizon" />
+  <meta property="og:description" content="Stratégie spatiale temps réel sur un serveur persistant unique 24h/24. Planètes 3D, 3 classes, Boss Pirates Coop AG/DG, Simulateur de combat. Gratuit sur Windows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lontrae.github.io/astrion/" />
+  <meta property="og:image" content="https://lontrae.github.io/astrion/assets/app-icon.png" />
+  <meta name="theme-color" content="#030712" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="holo-grid" aria-hidden="true"></div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Retour en haut">
+        <img src="./assets/app-icon.png" alt="Emblème ASTRION" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">ASTRION</span>
+          <span class="brand-sub">Univers Horizon</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#jeu">Le Jeu</a>
+        <a href="#classes">Classes</a>
+        <a href="#boss">Boss Coop</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#installation">Installation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="server-pill" id="nav-server-status" title="Statut du serveur multijoueur Cloudflare">
+          <span class="status-dot"></span>
+          <span class="status-label">Serveur…</span>
+        </div>
+        <a class="btn btn-primary btn-sm download-setup-link" href="https://github.com/Lontrae/astrion/releases/latest/download/Astrion-Setup.exe" rel="noopener">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>Installer</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Stratégie Spatiale Temps Réel · Gratuit · Windows 10/11</p>
+          <h1 class="hero-title">ASTRION</h1>
+          <p class="hero-subtitle">Univers Horizon</p>
+          <p class="hero-desc">
+            Oublie le navigateur : commande ton empire galactique depuis un vrai <strong>logiciel PC moderne</strong>.
+            Un <strong>seul serveur persistant 24h/24</strong> partagé entre tous les joueurs — zéro mode solo, zéro pay-to-win.
+            Crée ton compte, coche <strong>Mémoriser</strong> et retrouve tes planètes 3D en un clic.
+          </p>
+
+          <div class="hero-cta-group">
+            <a class="btn btn-play download-setup-link" id="hero-download-btn" href="https://github.com/Lontrae/astrion/releases/latest/download/Astrion-Setup.exe" rel="noopener">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
+              <span class="btn-play-text">
+                <strong>INSTALLER ASTRION</strong>
+                <small>Astrion-Setup.exe · Windows 10/11</small>
+              </span>
+            </a>
+
+            <a class="btn btn-ghost download-portable-link" href="https://github.com/Lontrae/astrion/releases/latest/download/Astrion.exe" rel="noopener">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              <span>Version portable (Astrion.exe)</span>
+            </a>
+          </div>
+
+          <div class="hero-meta" id="release-meta">
+            <span id="release-version">v1.0.0</span>
+            <span class="meta-sep">•</span>
+            <span id="release-size">~89 Mo</span>
+            <span class="meta-sep">•</span>
+            <span class="server-pill inline-pill" id="hero-server-status">
+              <span class="status-dot"></span>
+              <span class="status-label">Connexion au serveur…</span>
+            </span>
+            <span class="meta-sep">•</span>
+            <a href="https://github.com/Lontrae/astrion/releases/latest" id="release-notes-link" target="_blank" rel="noopener">Notes de version</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="planet-frame">
+            <canvas id="hero-planet-canvas" width="520" height="520"></canvas>
+            <div class="planet-hud-tag tag-top">
+              <span class="hud-dot"></span>
+              <span>ÉCO x10 · FLOTTE x4</span>
+            </div>
+            <div class="planet-hud-tag tag-bottom">
+              <span class="mono" id="hero-planet-stats">HORIZON · 24H/24 CLOUD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-kpis">
+        <div class="kpi-card">
+          <strong>1 Serveur</strong>
+          <span>Univers unique persistant 24h/24</span>
+        </div>
+        <div class="kpi-card">
+          <strong>3 Classes</strong>
+          <span>Collecteur, Général &amp; Explorateur</span>
+        </div>
+        <div class="kpi-card">
+          <strong>26 Unités</strong>
+          <span>17 vaisseaux &amp; 9 défenses</span>
+        </div>
+        <div class="kpi-card">
+          <strong>0 €</strong>
+          <span>100 % gratuit · Zéro pay-to-win</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Features Section -->
+    <section class="section" id="jeu">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">L’Univers Horizon</span>
+          <h2 class="section-title">Tout ce qu’on aime d’OGame, en version PC moderne</h2>
+          <p class="section-lead">
+            Pensé dès le premier jour pour jouer entre potes sur un seul univers vivant : chaque mine, flotte, alliance et bataille existe pour tout le monde.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card reveal">
+            <div class="feat-icon cyan">☁️</div>
+            <h3>Un seul serveur persistant 24h/24</h3>
+            <p>Hébergé sur Cloudflare Workers + Durable Objects SQLite. Pas de partie solo, pas de sauvegarde locale : toute ta progression vit en continu dans le cloud. Coche <strong>Mémoriser</strong> et ne retape plus jamais tes identifiants.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feat-icon blue">🪐</div>
+            <h3>Planètes 3D vivantes &amp; Lunes</h3>
+            <p>Chaque colonie tourne en temps réel en WebGL : océans spéculaires, relief, lumières nocturnes, bouclier hexagonal animé, anneaux, vaisseaux patrouilleurs, Phalange de Capteurs et Porte de Saut Spatial lunaire.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feat-icon rose">🤝</div>
+            <h3>Coop AG/DG &amp; Alliances</h3>
+            <p>Crée une <strong>Attaque Groupée (AG)</strong> avec code d’invitation pour synchroniser vos flottes, envoie des renforts en <strong>Défense Groupée (DG)</strong> et partage tes rapports de bataille directement dans le chat d’alliance.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feat-icon amber">⚔️</div>
+            <h3>Combats animés &amp; Simulateur</h3>
+            <p>Moteur fidèle en 6 rounds avec Tir Rapide, rebond de bouclier, reconstruction à 70 % des défenses, débris à 30 % et création de Lune. Rejoue chaque bataille en animation et lance 10 simulations en 1 clic avant d’attaquer.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feat-icon emerald">📈</div>
+            <h3>Économie, Marché &amp; 14 Quêtes</h3>
+            <p>Marché joueur-à-joueur (public ou privé pour un ami), Marchand Galactique, rapatriement de ressources en 1 clic, 14 quêtes guidées et boutique Matière Noire <strong>100 % gagnée en jeu</strong>.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="feat-icon violet">🛡️</div>
+            <h3>Fair-Play &amp; Confort PC</h3>
+            <p>Protection débutant automatique, Mode Vacances si tu pars, 8 empires IA dynamiques + 2 colonies inactives farmables, notifications Windows natives et réduction propre dans la barre des tâches.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="section section-alt" id="classes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Spécialisation</span>
+          <h2 class="section-title">Choisis ta voie de Commandant</h2>
+          <p class="section-lead">
+            Ton premier choix de classe est gratuit. Chacune débloque des bonus décisifs et un vaisseau exclusif.
+          </p>
+        </div>
+
+        <div class="class-tabs reveal" role="tablist" aria-label="Classes de Commandant">
+          <button class="class-tab is-active" data-class="collector" role="tab" aria-selected="true">Collecteur</button>
+          <button class="class-tab" data-class="general" role="tab" aria-selected="false">Général</button>
+          <button class="class-tab" data-class="discoverer" role="tab" aria-selected="false">Explorateur</button>
+        </div>
+
+        <div class="card class-showcase reveal" id="class-showcase">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Pirate Bosses Section -->
+    <section class="section" id="boss">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Événements Coopératifs</span>
+          <h2 class="section-title">Forteresses Boss Pirates</h2>
+          <p class="section-lead">
+            Des citadelles apparaissent régulièrement en Galaxie 1 avec d’immenses butins et des primes en Matière Noire à partager en Attaque Groupée (AG).
+          </p>
+        </div>
+
+        <div class="boss-grid">
+          <article class="card boss-card tier-1 reveal">
+            <div class="boss-badge">TIER 1 · SOLO / DUO</div>
+            <h3>Avant-Poste Corsaire</h3>
+            <p class="boss-desc">Base avancée idéale pour ta première victoire coopérative et valider la quête Boss Pirate.</p>
+            <ul class="boss-stats">
+              <li><span>Prime Matière Noire</span><strong>450 MN</strong></li>
+              <li><span>Butin total</span><strong>162 000 ressources</strong></li>
+              <li><span>Force conseillée</span><strong>~20 Chasseurs ou 5 Croiseurs</strong></li>
+            </ul>
+          </article>
+
+          <article class="card boss-card tier-2 reveal">
+            <div class="boss-badge">TIER 2 · AG 2–3 JOUEURS</div>
+            <h3>Citadelle du Néant</h3>
+            <p class="boss-desc">Forteresse blindée protégée par des Canons de Gauss et un Petit Bouclier Planétaire.</p>
+            <ul class="boss-stats">
+              <li><span>Prime Matière Noire</span><strong>1 100 MN</strong></li>
+              <li><span>Butin total</span><strong>550 000 ressources</strong></li>
+              <li><span>Force conseillée</span><strong>~20 Croiseurs + 10 VB</strong></li>
+            </ul>
+          </article>
+
+          <article class="card boss-card tier-3 reveal">
+            <div class="boss-badge">TIER 3 · RAID ALLIANCE</div>
+            <h3>Léviathan Obsidienne</h3>
+            <p class="boss-desc">Titan ultime défendu par des Lanceurs de Plasma, Traqueurs, Destructeurs et un Grand Bouclier.</p>
+            <ul class="boss-stats">
+              <li><span>Prime Matière Noire</span><strong>2 800 MN</strong></li>
+              <li><span>Butin total</span><strong>1 860 000 ressources</strong></li>
+              <li><span>Force conseillée</span><strong>Flotte lourde + Destructeurs (AG 3+)</strong></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arsenal Section -->
+    <section class="section section-alt" id="arsenal">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Flotte &amp; Défenses</span>
+          <h2 class="section-title">L’Arsenal Spatial</h2>
+          <p class="section-lead">
+            17 vaisseaux, 9 défenses planétaires, 16 recherches et 3 structures lunaires exclusives — fidèles à l’équilibre classique.
+          </p>
+        </div>
+
+        <div class="arsenal-tabs reveal" role="tablist" aria-label="Catégories d'arsenal">
+          <button class="arsenal-tab is-active" data-cat="combat" role="tab">Vaisseaux de Combat</button>
+          <button class="arsenal-tab" data-cat="civil" role="tab">Logistique &amp; Exclusifs</button>
+          <button class="arsenal-tab" data-cat="defense" role="tab">Défenses &amp; Lunes</button>
+        </div>
+
+        <div class="arsenal-grid reveal" id="arsenal-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Section -->
+    <section class="section" id="installation">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Prêt en 30 Secondes</span>
+          <h2 class="section-title">Installation &amp; Premier Lancement</h2>
+          <p class="section-lead">
+            Comme un vrai logiciel Windows : un clic pour installer, ton compte est mémorisé, et les mises à jour te sont signalées directement dans le jeu.
+          </p>
+        </div>
+
+        <div class="steps-grid reveal">
+          <article class="card step-card">
+            <span class="step-num">1</span>
+            <h3>Télécharge <code>Astrion-Setup.exe</code></h3>
+            <p>Clique sur <strong>Installer ASTRION</strong>. L’installeur place le jeu avec son icône dans le Menu Démarrer et sur ton Bureau. (Ou prends <code>Astrion.exe</code> si tu préfères sans installation.)</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-num">2</span>
+            <h3>Autorise Windows une seule fois</h3>
+            <p>Comme c’est un jeu gratuit indépendant sans certificat commercial payant, Windows peut afficher un écran de prudence au 1er lancement (voir encadré ci-dessous).</p>
+          </article>
+          <article class="card step-card">
+            <span class="step-num">3</span>
+            <h3>Crée ton Empire &amp; coche Mémoriser</h3>
+            <p>Le serveur unique <strong>Cloudflare Horizon 24h/24</strong> est déjà connecté ! Choisis un pseudo + mot de passe, laisse <strong>Mémoriser</strong> coché et c’est parti pour toujours.</p>
+          </article>
+        </div>
+
+        <div class="win11-box reveal">
+          <div class="win11-head">
+            <span class="win11-icon" aria-hidden="true">🛡️</span>
+            <div>
+              <h3>Windows 11 bloque <code>Astrion-Setup.exe</code> ou <code>Astrion.exe</code> ? (1 seule fois)</h3>
+              <p class="win11-sub">Normal pour un logiciel indépendant sans certificat payant Microsoft.</p>
+            </div>
+          </div>
+          <div class="win11-options">
+            <div class="win11-opt">
+              <strong>Cas A — SmartScreen classique (« Windows a protégé votre ordinateur »)</strong>
+              <p>Clique sur <em>Informations complémentaires</em> → <em>Exécuter quand même</em>. (Si besoin : Clic droit sur le fichier → <em>Propriétés</em> → coche <em>Débloquer</em>.)</p>
+            </div>
+            <div class="win11-opt win11-opt-important">
+              <strong>Cas B — Windows 11 « Contrôle intelligent des applications »</strong>
+              <p>Ouvre <em>Sécurité Windows</em> → <em>Contrôle des applications et du navigateur</em> → <em>Paramètres du Contrôle intelligent des applications</em> → passe-le sur <em>Désactivé</em> (Windows Defender antivirus et SmartScreen classique restent actifs).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-strip card reveal">
+          <span class="controls-label">Confort PC :</span>
+          <div class="keys">
+            <span><kbd>F11</kbd> Plein écran</span>
+            <span><kbd>Mémoriser</kbd> Auto-login</span>
+            <span><kbd>Tray</kbd> Alertes attaque Windows</span>
+            <span><kbd>MàJ</kbd> Notification auto en jeu</span>
+          </div>
+        </div>
+
+        <div class="bottom-cta reveal">
+          <h2>Prêt à conquérir l’Univers Horizon ?</h2>
+          <p class="bottom-cta-sub">Rejoins le serveur unique avec tes potes en moins d’une minute.</p>
+          <div class="hero-cta-group center">
+            <a class="btn btn-play download-setup-link" href="https://github.com/Lontrae/astrion/releases/latest/download/Astrion-Setup.exe" rel="noopener">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86A1 1 0 008 5.14z"/></svg>
+              <span class="btn-play-text">
+                <strong>INSTALLER ASTRION</strong>
+                <small>Astrion-Setup.exe · Gratuit · Windows 10/11</small>
+              </span>
+            </a>
+            <a class="btn btn-ghost download-portable-link" href="https://github.com/Lontrae/astrion/releases/latest/download/Astrion.exe" rel="noopener">
+              <span>Télécharger Astrion.exe (Portable)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.png" alt="Logo ASTRION" class="footer-logo" />
+        <div>
+          <strong>ASTRION : Univers Horizon</strong>
+          <small>Jeu indépendant gratuit · Serveur persistant unique · <span id="footer-version">v1.0.0</span></small>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Lontrae/astrion/releases/latest/download/Astrion-Setup.exe" class="download-setup-link" rel="noopener">Installateur</a>
+        <a href="https://github.com/Lontrae/astrion/releases/latest/download/Astrion.exe" class="download-portable-link" rel="noopener">Portable</a>
+        <a href="https://github.com/Lontrae/astrion/releases" target="_blank" rel="noopener">Releases GitHub</a>
+        <a href="#installation">Aide Windows 11</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
